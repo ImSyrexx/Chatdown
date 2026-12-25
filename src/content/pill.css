@@ -1,0 +1,147 @@
+.pill-container {
+  position: fixed;
+  bottom: 32px;
+  right: 32px;
+  z-index: 10000;
+  font-family: "Helvetica Neue", Helvetica, -apple-system, sans-serif;
+}
+
+.pill-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  padding: 8px 13px;
+  background: #031725;
+  color: #daeaff;
+  border: none;
+  border-radius: 18px;
+  font-size: 12px;
+  font-weight: 700;
+  font-family: ui-monospace, Menlo, monospace;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(3, 23, 37, 0.25);
+  transition: background 0.2s;
+  animation: pillPop 0.3s ease;
+}
+
+.pill-button:hover {
+  background: #022e5b;
+}
+
+.pill-button:active {
+  transform: scale(0.98);
+}
+
+@keyframes pillPop {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.pill-menu {
+  position: absolute;
+  bottom: 100%;
+  right: 0;
+  margin-bottom: 8px;
+  background: #031725;
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(3, 23, 37, 0.25);
+  overflow: hidden;
+  min-width: 160px;
+  animation: menuPop 0.22s cubic-bezier(0.3, 1.2, 0.4, 1);
+}
+
+@keyframes menuPop {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  width: 100%;
+  padding: 11px 16px;
+  text-align: left;
+  background: transparent;
+  color: #cfe4ff;
+  border: none;
+  font-size: 12px;
+  font-family: ui-monospace, Menlo, monospace;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.menu-item:hover {
+  background: rgba(73, 155, 237, 0.14);
+}
+
+.menu-item:active {
+  transform: scale(0.98);
+}
+
+.menu-key {
+  color: #56779f;
+  font-size: 11px;
+  letter-spacing: 0.02em;
+}
+
+.menu-close {
+  justify-content: center;
+  color: #56779f;
+  border-top: 1px solid rgba(218, 234, 255, 0.08);
+  font-size: 11px;
+}
+
+.menu-close:hover {
+  background: rgba(218, 234, 255, 0.04);
+  color: #a1c6f6;
+}
+
+.toast {
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 12px 24px;
+  background: rgba(73, 155, 237, 0.9);
+  color: #031725;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  animation: toastFadeUp 0.25s ease, toastFadeOut 0.35s ease 1.9s forwards;
+  z-index: 10001;
+}
+
+@keyframes toastFadeUp {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+@keyframes toastFadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}

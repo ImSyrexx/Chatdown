@@ -1,0 +1,25 @@
+{
+  "name": "chatdown",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Chrome extension that exports Claude.ai conversations to Markdown",
+  "type": "module",
+  "scripts": {
+    "build": "tsc && vite build && vite build --config vite.content.config.ts",
+    "typecheck": "tsc",
+    "test": "vitest run --config vite.content.config.ts"
+  },
+  "dependencies": {
+    "date-fns": "^3.6.0",
+    "jszip": "^3.10.1",
+    "preact": "^10.22.0"
+  },
+  "devDependencies": {
+    "@preact/preset-vite": "^2.8.0",
+    "@types/chrome": "^0.2.2",
+    "typescript": "^5.4.0",
+    "vite": "^5.2.0",
+    "vitest": "^2.1.0",
+    "@types/node": "^20.0.0"
+  }
+}
