@@ -93,10 +93,20 @@ test('a file that cannot be downloaded has no broken link', async () => {
   );
   const image = (name: string, path: string) => ({ file_name: name, file_uuid: name, file_kind: 'image', preview_url: path });
   const files = await unzip(
-    [chat([human('Look', { files_v2: [image('ok.png', '/ok'), image('lost.png', '/lost')] })])],
+    [chat([human('Look', { files_v2: [image('ok.png', '/api/org/files/1/ok'), image('lost.png', '/api/org/files/2/lost')] })])],
     DEFAULT_SETTINGS,
     '{title}'
   );
   expect(files['files/ok.png']).toBe('image');
   expect(files['demo.md']).toContain('![[files/ok.png]]\n\n📎 lost.png');
+});
+
+test('only files of claude.ai are downloaded', () => {
+  const urls = [
+    'https://example.com/api/org/files/1/preview', '//example.com/api/files/1', 'http://claude.ai/api/org/files/1',
+    '/api/organizations', '/api/org/files/../../organizations', 'https://[', '/api/org/files/1/preview',
+  ];
+  const content = [{ type: 'tool_result', content: urls.map((url, i) => ({ file_name: `${i}.png`, preview_url: url })) }];
+  const [message] = chat([{ sender: 'assistant', content }]).messages;
+  expect(message.attachments.map((file) => file.url)).toEqual(['https://claude.ai/api/org/files/1/preview']);
 });

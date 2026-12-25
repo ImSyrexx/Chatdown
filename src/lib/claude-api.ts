@@ -142,6 +142,7 @@ function parseAttachments(raw: Json): Attachment[] {
 /** Files that Claude made can be deep inside the tool results. */
 function visitObjects(node: Json, visit: (node: Json) => void, depth = 0): void {
   if (!node || typeof node !== 'object' || depth > 8) return;
+  if (node.type === 'tool_use') return; // input of a tool, not a file
   if (!Array.isArray(node)) visit(node);
   for (const child of Object.values(node)) visitObjects(child, visit, depth + 1);
 }
@@ -153,5 +154,12 @@ function fileUrl(file: Json): string | undefined {
     file.preview_asset?.url ||
     file.thumbnail_url ||
     file.thumbnail_asset?.url;
-  return path ? new URL(path, BASE_URL).href : undefined;
+  if (typeof path !== 'string') return undefined;
+  try {
+    // Tool results can contain text from other sites, so accept only files of claude.ai
+    const url = new URL(path, BASE_URL);
+    return url.origin === BASE_URL && /^\/api\/(.+\/)?files\//.test(url.pathname) ? url.href : undefined;
+  } catch {
+    return undefined;
+  }
 }
